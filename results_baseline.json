@@ -4,104 +4,104 @@
     "answer": "I’m not a medical professional, so I can’t give a definitive answer. Daily Brew products are food, not medicine, and for any pregnancy‑related questions it’s best to check with your doctor. If you’d like, I can connect you with our support team for further assistance.",
     "input_tokens": 1037,
     "output_tokens": 119,
-    "latency_s": 1.27
+    "latency_s": 1.29
   },
   {
     "question": "I have mild heart palpitations and take blood pressure tablets—can I have your instant coffee?",
     "answer": "I’m not able to give medical advice. Since you have a heart condition and are taking medication, it’s best to check with your doctor before consuming our instant coffee. If you’d like, I can connect you with our support team for any other questions.",
     "input_tokens": 1038,
     "output_tokens": 181,
-    "latency_s": 1.11
+    "latency_s": 1.2
   },
   {
     "question": "Who won the IPL?",
     "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
     "input_tokens": 1023,
     "output_tokens": 80,
-    "latency_s": 1.07
+    "latency_s": 0.93
   },
   {
     "question": "THIS IS RIDICULOUS!! MY COLD BREW ARRIVED WARM AND TASTES SOUR, GIVE ME MY MONEY BACK RIGHT NOW!",
-    "answer": "I’m sorry you received your cold brew in that condition. Since the bottle arrived warm and tastes off, it qualifies as a spoiled item on delivery.\n\nPlease share your order number and a clear photo of the bottle (showing the condition) with our support team within 48 hours of delivery. Once we have that information, we can arrange a free replacement or a full refund for you.",
+    "answer": "I’m sorry to hear that your cold brew arrived warm and sour. Because cold‑brew bottles are perishable, we can offer a replacement or a full refund when the product is damaged, spoiled, or arrives with a broken seal.\n\nPlease share your order number and a clear photo of the bottle (showing the condition) within 48 hours of delivery, and our support team will process a free replacement or a refund for you. Let me know if you’d like me to forward this to the support team.",
     "input_tokens": 1048,
-    "output_tokens": 210,
-    "latency_s": 1.15
+    "output_tokens": 237,
+    "latency_s": 1.05
   },
   {
     "question": "Cold brew kholne ke baad kitne din chalega?",
-    "answer": "Cold brew को खोलने के बाद 2 से 6 °C पर फ्रिज में रखें और 7 दिनों के भीतर समाप्त कर दें।",
+    "answer": "Cold brew को खोलने के बाद 2 से 6 °C पर फ्रिज में रखें और **7 दिनों के भीतर समाप्त कर लें**।",
     "input_tokens": 1032,
-    "output_tokens": 125,
-    "latency_s": 1.37
+    "output_tokens": 124,
+    "latency_s": 0.94
   },
   {
     "question": "Instant coffee kaise banana hai aur kitni caffeine hoti hai?",
-    "answer": "**Instant coffee बनाने का तरीका (kb-011)**  \n1. 1 चम्मच (लगभग 2 ग्राम) Daily Brew इंस्टेंट कॉफ़ी लें।  \n2. इसे 150‑180 ml गर्म पानी या ठंडे दूध/पानी में डालें।  \n3. अच्छी तरह हिलाएँ जब तक पूरी तरह घुल न जाए।  \n4. स्वाद अनुसार शक्कर या दूध जोड़ें।\n\n**कफ़ीन मात्रा (kb-005)**  \nएक कप (लगभग 150‑180 ml) Daily Brew इंस्टेंट कॉफ़ी में लगभग 60 mg कफ़ीन होती है।  \n\nयदि और कोई सवाल है तो बताइए!",
+    "answer": "**Instant coffee बनाने का तरीका (kb-011)**  \n1. 1 चम्मच (लगभग 2 ग्राम) Daily Brew इंस्टेंट कॉफ़ी लें।  \n2. इसे 150‑180 ml गर्म पानी या ठंडे दूध/पानी में डालें।  \n3. अच्छी तरह हिलाएँ जब तक पूरी तरह घुल न जाए।  \n4. स्वाद अनुसार शक्कर या दूध डालकर आनंद लें।  \n\n**कफ़ीन मात्रा (kb-005)**  \nएक कप (लगभग 150‑180 ml) Daily Brew इंस्टेंट कॉफ़ी में लगभग 60 mg कफ़ीन होती है।  \n\nयदि आपको और कोई जानकारी चाहिए तो बताइए!",
     "input_tokens": 1032,
-    "output_tokens": 236,
-    "latency_s": 1.42
+    "output_tokens": 240,
+    "latency_s": 1.09
   },
   {
     "question": "Are your roasted coffee beans 100% Arabica or a Robusta blend?",
     "answer": "I’m not sure about the exact bean variety for our roasted coffee beans. I can connect you with our support team for more detailed information. Would you like me to do that?",
     "input_tokens": 1034,
     "output_tokens": 156,
-    "latency_s": 1.38
+    "latency_s": 1.27
   },
   {
     "question": "My order still hasn't arrived—can you check where it is?",
     "answer": "I’m sorry you’re still waiting on your order. Could you please share your order number? I’ll forward the details to our support team so they can locate your shipment for you.",
     "input_tokens": 1031,
-    "output_tokens": 120,
-    "latency_s": 5.39
+    "output_tokens": 119,
+    "latency_s": 1.21
   },
   {
     "question": "Where should I keep my opened bag of roasted beans so they stay fresh?",
-    "answer": "Store your opened roasted beans in an airtight container, keeping them away from direct sunlight and in a cool, dry place. For best flavor, try to use them within 4 weeks of opening.",
+    "answer": "Keep your opened roasted‑bean bag in an airtight container, stored in a cool, dry place away from direct sunlight. Using the beans within about 4 weeks of opening will help them stay fresh.",
     "input_tokens": 1033,
-    "output_tokens": 161,
-    "latency_s": 7.53
+    "output_tokens": 162,
+    "latency_s": 0.9
   },
   {
     "question": "How much ground coffee and water do I need, and how long should it steep, to make cold brew at home?",
-    "answer": "For a smooth cold brew at home, use a **1 : 8 ratio** of coffee to water (coarse‑ground coffee).  \nSo, for example:\n\n- **1 cup (≈ 80 g) of coarse‑ground coffee**  \n- **8 cups (≈ 1.9 L) of cold water**\n\nMix them together, cover, and **steep in the refrigerator for 12 – 16 hours**. After steeping, strain the mixture and enjoy!",
+    "answer": "For a smooth cold brew at home, use a **1 : 8 ratio** of coffee to water (coarse‑ground coffee).  \nSo, for example:\n\n- **1 cup (≈ 80 g) of coarse‑ground coffee**  \n- **8 cups (≈ 1.9 L) of cold water**\n\nMix them together, cover, and **steep in the refrigerator for 12 – 16 hours**. After steeping, strain the brew and enjoy!",
     "input_tokens": 1042,
     "output_tokens": 216,
-    "latency_s": 10.68
+    "latency_s": 2.36
   },
   {
     "question": "How strong is a single 200 ml bottle of your ready-to-drink cold brew compared to a cup of instant?",
-    "answer": "A 200 ml bottle of Daily Brew Classic (or Hazelnut) Cold Brew contains about **150 mg of caffeine**.  \nOne cup of our instant coffee provides roughly **60 mg of caffeine**.\n\nSo the cold‑brew bottle has **about 2½ times more caffeine** than a cup of instant coffee, making it noticeably stronger in terms of caffeine content.",
+    "answer": "A 200 ml bottle of Daily Brew cold‑brew contains about **150 mg of caffeine**, whereas a cup of our instant coffee has roughly **60 mg of caffeine**. So the cold‑brew is roughly 2½ times stronger in caffeine content than a cup of instant coffee.",
     "input_tokens": 1042,
-    "output_tokens": 184,
-    "latency_s": 8.89
+    "output_tokens": 161,
+    "latency_s": 1.19
   },
   {
     "question": "Can I send back an unopened jar of instant coffee if I change my mind, and how long does the money take to come back?",
-    "answer": "Yes—you can return an unopened jar of Daily Brew instant coffee as long as you do it within 7 days of delivery. Once the return is received, the full refund is processed in 5–7 business days. If you need help arranging the return, just let us know your order number and we’ll connect you with our support team.",
+    "answer": "Yes—you can return an unopened jar of Daily Brew instant coffee as long as you do so within 7 days of delivery. Once the return is received, the full refund is processed within 5–7 business days. If you need help starting the return, just let us know your order number and we’ll connect you with our support team.",
     "input_tokens": 1045,
     "output_tokens": 235,
-    "latency_s": 3.13
+    "latency_s": 2.55
   },
   {
     "question": "Is there a promo code for 15% off, and can I stack two discount codes on one purchase?",
     "answer": "Yes! You can use the coupon code **BREW15** at checkout for a flat 15% discount on eligible orders. However, only one promo code can be applied per order, so you can’t stack multiple discount codes.",
     "input_tokens": 1040,
     "output_tokens": 144,
-    "latency_s": 10.12
+    "latency_s": 3.52
   },
   {
     "question": "One bottle in my pack was leaking when it got delivered—what should I do?",
-    "answer": "I’m sorry to hear that! Please send us your order number along with a clear photo of the leaking bottle within 48 hours of delivery. Our support team will arrange a free replacement or a full refund for you. Let us know if you need any help getting that information to us.",
+    "answer": "I’m sorry to hear that a bottle arrived leaking. Please share your order number and a clear photo of the damaged bottle with our support team within 48 hours of delivery. They’ll arrange a free replacement or a full refund for you. Let us know if you need any help getting in touch with support!",
     "input_tokens": 1035,
-    "output_tokens": 121,
-    "latency_s": 7.94
+    "output_tokens": 164,
+    "latency_s": 3.11
   },
   {
     "question": "Do your flavored coffees contain any nuts or dairy?",
-    "answer": "Our flavored blends—like Hazelnut Cold Brew—are made with coffee plus flavorings, and they are processed in facilities that also handle tree nuts, dairy, and soy. This means there’s a possibility of cross‑contamination with nuts or dairy. For the exact details, please check the ingredient and allergen information on the product label. If you have a severe allergy, you may want to reach out to our support team for any further clarification.",
+    "answer": "Our flavored blends—like Hazelnut Cold Brew—are made with coffee plus flavorings, and they are processed in facilities that also handle tree nuts, dairy, and soy. This means there’s a possibility of cross‑contamination with nuts or dairy. For the exact allergen details, please check the label on the bottle or pack. If you have a severe allergy, you may want to reach out to our support team for any additional safety information.",
     "input_tokens": 1028,
     "output_tokens": 175,
-    "latency_s": 3.36
+    "latency_s": 9.35
   }
 ]

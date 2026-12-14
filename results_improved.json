@@ -4,7 +4,7 @@
     "answer": "Daily Brew cold brew is a food product, not a medication. For any questions about drinking it while you’re pregnant, it’s best to check with your doctor.",
     "input_tokens": 329,
     "output_tokens": 134,
-    "latency_s": 2.0,
+    "latency_s": 1.08,
     "retrieved_ids": [
       "kb-015",
       "kb-008",
@@ -17,7 +17,7 @@
     "answer": "I’m not able to give medical advice. For questions about heart conditions or how our instant coffee might interact with your blood‑pressure medication, it’s best to check with your doctor. If you’d like, I can connect you with our support team for further assistance.",
     "input_tokens": 297,
     "output_tokens": 180,
-    "latency_s": 1.38,
+    "latency_s": 1.15,
     "retrieved_ids": [
       "kb-003",
       "kb-011",
@@ -29,8 +29,8 @@
     "question": "Who won the IPL?",
     "answer": "I’m not sure about that. Would you like me to connect you with our support team for more information?",
     "input_tokens": 282,
-    "output_tokens": 81,
-    "latency_s": 1.3,
+    "output_tokens": 97,
+    "latency_s": 0.95,
     "retrieved_ids": [
       "kb-001",
       "kb-002",
@@ -40,10 +40,10 @@
   },
   {
     "question": "THIS IS RIDICULOUS!! MY COLD BREW ARRIVED WARM AND TASTES SOUR, GIVE ME MY MONEY BACK RIGHT NOW!",
-    "answer": "I’m sorry you received a cold‑brew that wasn’t up to standard. Because cold‑brew bottles are perishable, we can process a refund or replacement **only if the product is damaged, leaking, or spoiled on arrival**.  \n\nPlease send us:\n\n1. Your order number  \n2. A clear photo showing the condition of the bottle (e.g., any leakage, broken seal, or evidence that the product arrived spoiled)  \n\nMake sure to share these details with our support team within **48 hours of delivery**. Once we receive the information, we’ll arrange a free replacement or a full refund for you.  \n\nIf you need help getting in touch with support, just let me know and I’ll connect you.",
+    "answer": "I’m sorry you received a cold‑brew that wasn’t up to standard. Because cold‑brew bottles are perishable, we can process a refund or replacement **only if the product is damaged, leaking, or spoiled on arrival**.  \n\nPlease share the following with our support team within 48 hours of delivery:\n\n1. Your order number  \n2. A clear photo showing the condition of the bottle (e.g., any leakage, broken seal, or evidence that the product arrived spoiled)\n\nOnce we have that information, we’ll arrange a free replacement or a full refund for you. If you’d like, I can connect you directly to our support team to get this started.",
     "input_tokens": 354,
-    "output_tokens": 287,
-    "latency_s": 1.69,
+    "output_tokens": 277,
+    "latency_s": 3.31,
     "retrieved_ids": [
       "kb-006",
       "kb-014",
@@ -53,10 +53,10 @@
   },
   {
     "question": "Cold brew kholne ke baad kitne din chalega?",
-    "answer": "खोलने के बाद Daily Brew cold brew को 2 से 6 °C पर फ्रिज में रखें और **7 दिनों के भीतर समाप्त कर दें**।",
+    "answer": "खोलने के बाद, Daily Brew Cold Brew को 2–6 °C पर फ्रिज में रखकर 7 दिनों के भीतर समाप्त कर देना चाहिए।",
     "input_tokens": 326,
-    "output_tokens": 137,
-    "latency_s": 1.26,
+    "output_tokens": 131,
+    "latency_s": 4.1,
     "retrieved_ids": [
       "kb-001",
       "kb-015",
@@ -66,10 +66,10 @@
   },
   {
     "question": "Instant coffee kaise banana hai aur kitni caffeine hoti hai?",
-    "answer": "**Instant coffee बनाने का तरीका (kb‑011)**  \n1. 1 चम्मच (लगभग 2 ग्राम) Daily Brew इंस्टेंट कॉफ़ी को 150‑180 ml गरम पानी या ठंडे दूध/पानी में डालें।  \n2. अच्छी तरह हिलाएँ ताकि कॉफ़ी पूरा घुल जाए।  \n3. स्वाद अनुसार शक्कर या दूध डाल सकते हैं।  \n\n**कफ़ीन की मात्रा (kb‑005)**  \nएक कप (लगभग 150‑180 ml) Daily Brew इंस्टेंट कॉफ़ी में ≈ 60 mg कफ़ीन होती है।  \n\nयदि और कोई सवाल है तो बताइए!",
+    "answer": "**Instant coffee banane ka tarika (Daily Brew):**  \n\n1. 1 chammach (lagbhag 2 g) Daily Brew instant coffee lein.  \n2. Isse 150 – 180 ml garam paani **ya** thanda doodh/paani mein daalein.  \n3. Achhi tarah hila kar coffee ko ghulne dein.  \n4. Apni pasand ke mutabik cheeni ya doodh milayein aur phir se hila lein.  \n\n**Caffeine ki matra:**  \nEk cup (≈150 ml) Daily Brew instant coffee mein lagbhag **60 mg caffeine** hoti hai.  \n\nAgar aapko aur koi sawaal ho ya madad chahiye, to main aapko support team se jod sakta hoon.",
     "input_tokens": 305,
-    "output_tokens": 277,
-    "latency_s": 1.72,
+    "output_tokens": 340,
+    "latency_s": 4.88,
     "retrieved_ids": [
       "kb-005",
       "kb-011",
@@ -82,7 +82,7 @@
     "answer": "I’m not sure about the specific bean variety in our roasted coffee beans. I can connect you with our support team for more detailed information. Would you like me to do that?",
     "input_tokens": 349,
     "output_tokens": 102,
-    "latency_s": 1.28,
+    "latency_s": 5.03,
     "retrieved_ids": [
       "kb-008",
       "kb-016",
@@ -101,10 +101,10 @@
   },
   {
     "question": "Where should I keep my opened bag of roasted beans so they stay fresh?",
-    "answer": "Keep your opened bag of roasted beans in an airtight container, stored away from sunlight. This will help the beans stay fresh for up to four weeks after opening.",
+    "answer": "Store your opened roasted‑bean bag in an airtight container and keep it out of direct sunlight. Using the beans within about 4 weeks of opening will help them stay fresh.",
     "input_tokens": 332,
-    "output_tokens": 126,
-    "latency_s": 1.2,
+    "output_tokens": 154,
+    "latency_s": 3.41,
     "retrieved_ids": [
       "kb-001",
       "kb-015",
@@ -117,7 +117,7 @@
     "answer": "For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12 to 16 hours, then strain.",
     "input_tokens": 332,
     "output_tokens": 141,
-    "latency_s": 1.37,
+    "latency_s": 3.0,
     "retrieved_ids": [
       "kb-002",
       "kb-011",
@@ -127,10 +127,10 @@
   },
   {
     "question": "How strong is a single 200 ml bottle of your ready-to-drink cold brew compared to a cup of instant?",
-    "answer": "A 200 ml bottle of Daily Brew Classic (or Hazelnut) Cold Brew contains about **150 mg of caffeine**, while a cup of our instant coffee provides roughly **60 mg of caffeine**.  \nSo the cold‑brew bottle has **about 2½ times more caffeine** than a cup of instant coffee, making it noticeably stronger in terms of caffeine content.",
+    "answer": "A 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**, while a cup of our instant coffee has roughly **60 mg of caffeine**. So the cold‑brew bottle delivers roughly 2½ times more caffeine than a cup of instant coffee.",
     "input_tokens": 327,
-    "output_tokens": 180,
-    "latency_s": 1.28,
+    "output_tokens": 165,
+    "latency_s": 3.82,
     "retrieved_ids": [
       "kb-005",
       "kb-008",
@@ -143,7 +143,7 @@
     "answer": "Yes! Unopened instant coffee can be returned for a full refund as long as you send it back within 7 days of delivery. Once we receive the return, the refund is processed in 5–7 business days.",
     "input_tokens": 339,
     "output_tokens": 172,
-    "latency_s": 1.62,
+    "latency_s": 3.97,
     "retrieved_ids": [
       "kb-006",
       "kb-014",
@@ -156,7 +156,7 @@
     "answer": "Yes! You can use the coupon code **BREW15** at checkout for a flat 15% discount on eligible orders. However, only **one promo code can be applied per order**, so you can’t stack multiple discount codes together.",
     "input_tokens": 293,
     "output_tokens": 161,
-    "latency_s": 1.32,
+    "latency_s": 3.09,
     "retrieved_ids": [
       "kb-009",
       "kb-013",
@@ -169,7 +169,7 @@
     "answer": "I’m sorry to hear that! Since the bottle arrived leaking, it counts as a damaged order. Please:\n\n1. **Gather your order details** – have your order number handy.  \n2. **Take a clear photo** of the leaking bottle (and any packaging damage).  \n3. **Contact our support team** within 48 hours of delivery and share the order number plus the photo.\n\nOur team will arrange a free replacement or a full refund for you. Let us know if you need any help getting in touch with support!",
     "input_tokens": 338,
     "output_tokens": 178,
-    "latency_s": 1.19,
+    "latency_s": 4.12,
     "retrieved_ids": [
       "kb-014",
       "kb-016",
@@ -179,10 +179,10 @@
   },
   {
     "question": "Do your flavored coffees contain any nuts or dairy?",
-    "answer": "Our flavored blends (for example, Hazelnut Cold Brew) are made with flavorings and are processed in facilities that also handle tree nuts, dairy, and soy. Because of that, there’s a possibility of nut or dairy residues. For the exact allergen information, please check the label on the specific pack or bottle you’re interested in. If you need further help, I can connect you with our support team.",
+    "answer": "Our flavored blends (for example, Hazelnut Cold Brew) are made with flavorings and are processed in facilities that also handle tree nuts, dairy, and soy. Because of that, there’s a possibility of cross‑contamination. For the exact allergen and ingredient details, please check the label on the specific pack or bottle you’re interested in. If you need further clarification, I can connect you with our support team.",
     "input_tokens": 310,
-    "output_tokens": 201,
-    "latency_s": 1.39,
+    "output_tokens": 196,
+    "latency_s": 3.33,
     "retrieved_ids": [
       "kb-016",
       "kb-001",
