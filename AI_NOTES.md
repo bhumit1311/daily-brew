@@ -3,23 +3,22 @@
 ## 3 places the AI got it wrong
 
 1. **Jinja `order.items` bug in `support_tool/app.py`**
-   - **What the AI did:** Used `{{ o.items }}` in the Flask HTML template and declared it working after checking `HTTP 200` with `app.test_client()`.
-   - **How it was noticed:** In the browser, the Items column rendered `<built-in method items of dict object at 0x...>` because Python dict's `.items()` method shadows the `"items"` key in Jinja attribute lookup.
-   - **What was changed:** Replaced `o.items` with `o['items']` in all three template spots (search table, flagged table, open-ticket summary) and added `test_rendered_page_shows_items_not_dict_method` to fail if `<built-in method` appears.
+   - The AI wrote `{{ o.items }}` in the Flask HTML template and claimed it worked after seeing `HTTP 200` in `app.test_client()`.
+   - When I checked the rendered HTML, the Items column showed `<built-in method items of dict object at 0x...>` because Python dict's `.items()` method wins over the `"items"` key in Jinja dot lookup.
+   - I switched all three template places to `{{ o['items'] }}` and added `test_rendered_page_shows_items_not_dict_method` so any `<built-in method` output fails the tests.
 
-2. **BM25 stopwords drowning out domain keywords in `brewbuddy/retrieval.py`**
-   - **What the AI did:** Tokenized queries with a plain regex without filtering common English stopwords (`i`, `me`, `my`, `one`, `it`, `in`, `give`), so short KB files (`kb-003` matching `"give"`, `kb-005` matching `"one"`, `kb-007` matching `"it"`/`"in"`) outranked the real answers.
-   - **How it was noticed:** Inspected `retrieved_ids` and BM25 scores after running `improved.py`, seeing misses on Q4 (`kb-014`), Q12 (`kb-006`), and Q14 (`kb-014`).
-   - **What was changed:** Added `_STOPWORDS` filtering in `_tokenize` and expanded the plain synonym dictionary (`send back`, `money back`, `warm`, `sour`, `delivered`, `leaking`), restoring retrieval hits across all 12 KB-answerable eval questions.
+2. **BM25 stopwords beating domain words in `brewbuddy/retrieval.py`**
+   - The AI tokenized queries without removing common stopwords (`i`, `me`, `my`, `one`, `it`, `in`, `give`), so short KB files (`kb-003` matching `"give"`, `kb-005` matching `"one"`, `kb-007` matching `"it"`/`"in"`) ranked above the real answers.
+   - I caught this by reading `retrieved_ids` after running `improved.py` and seeing misses on Q4 (`kb-014`), Q12 (`kb-006`), and Q14 (`kb-014`).
+   - I added `_STOPWORDS` filtering in `_tokenize` and expanded the plain synonym dict (`send back`, `money back`, `warm`, `sour`, `delivered`, `leaking`), after which all 12 KB-answerable eval questions retrieved their target entry.
 
 3. **Date-drifting and mismatched synthetic data in `support_tool/gen_orders.py`**
-   - **What the AI did:** Anchored order timestamps to `datetime.now()`, generated `121` delayed shipments, randomly assigned ticket messages that didn't match the customer's latest order status, and gave Meera S (`9876500033`) newer `shipped` orders that buried her `returned` sample order `DB10234` on `T502`.
-   - **How it was noticed:** Checked the rendered page, delayed counts, and open ticket `T502` against the sample data.
-   - **What was changed:** Locked `ANCHOR_DATE = 2026-12-14` (`SUPPORT_TODAY` env var in `app.py`), reduced delayed shipments to `30` (with `5` exact 7-day boundary rows), reserved Meera S's latest order as `DB10234` (`returned`), and generated ticket messages matching each customer's latest order status.
+   - The AI anchored order dates to `datetime.now()`, generated `121` delayed shipments, paired tickets with random messages unrelated to order status, and added newer `shipped` orders for Meera S (`9876500033`) that hid her `returned` sample order `DB10234` on `T502`.
+   - I spotted this when reviewing the page, the wall of red rows, and `T502`'s reply draft.
+   - I locked `ANCHOR_DATE = 2026-12-14` (`SUPPORT_TODAY` env var in `app.py`), cut delayed rows to `30` (with `5` exact 7-day boundary rows), kept `DB10234` as Meera's latest order, and matched generated ticket messages to each customer's latest order status.
 
 ## 1 decision I made against the AI
 
-- **Refused to ship unverified metrics/defaults and required deterministic data + an unseen check:**
-  - **What the AI did:** Initially accepted `datetime.now()` with `121` delayed rows and treated the post-tuning `15/15` BM25 retrieval score on the eval set as sufficient.
-  - **How it was noticed:** A page full of 121 red rows looked fake and changed every day, and tuning synonyms on the exact 15 test questions risked overfitting.
-  - **What was changed:** Enforced a fixed `2026-12-14` anchor date, capped delayed rows to ~`30`, added a separate 5-question unseen check (`eval/unseen_questions.txt`), and documented both the synonym-tuning caveat and the Roman-Hinglish Devanagari issue honestly in `README.md` without modifying `baseline.py`.
+- **Chose `openai/gpt-oss-120b` over the AI's suggested `llama-3.3-70b-versatile` (logged in `ai-logs/session-01.jsonl`):**
+  - After `llama-3.1-8b-instant` failed with `404 model_not_found`, the AI put `llama-3.3-70b-versatile` in `.env.example` and suggested switching `.env` to it.
+  - I rejected `llama-3.3-70b-versatile` and told the AI to use `gpt-oss-120b` (`openai/gpt-oss-120b`) instead, because `llama-3.3-70b-versatile` was not enabled on my Groq key while `openai/gpt-oss-120b` was available in Groq's `/models` list and worked end-to-end.
