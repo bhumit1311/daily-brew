@@ -1,0 +1,3 @@
+id: kb-012
+topic: subscriptions
+text: You can pause, skip, or cancel your Daily Brew subscription anytime from your account or by emailing support at least 24 hours before the next scheduled billing date.

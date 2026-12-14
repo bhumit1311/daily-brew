@@ -1,0 +1,3 @@
+id: kb-014
+topic: damaged-orders
+text: If an item arrives damaged, leaking, or with a broken seal, share your order number and a clear photo with our support team within 48 hours of delivery for a free replacement or full refund.

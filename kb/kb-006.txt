@@ -1,0 +1,3 @@
+id: kb-006
+topic: refunds-returns
+text: Unopened coffee beans and instant coffee can be returned within 7 days of delivery for a full refund. Because cold brew is perishable, cold brew bottles are non-returnable unless damaged or spoiled on arrival. Refunds process in 5–7 business days.

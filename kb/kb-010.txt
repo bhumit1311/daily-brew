@@ -1,0 +1,3 @@
+id: kb-010
+topic: grind-size
+text: Daily Brew beans are available as whole bean, coarse grind (for cold brew and French press), medium grind (for pour-over and drip), and fine grind (for espresso and moka pot).

@@ -1,0 +1,3 @@
+id: kb-016
+topic: allergens
+text: Classic coffee products contain 100% coffee, while flavored blends (such as Hazelnut Cold Brew) may contain flavourings or be processed in facilities that handle tree nuts, dairy, or soy. Always check the label on the pack or bottle for exact allergen and ingredient details.

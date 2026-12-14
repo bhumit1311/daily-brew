@@ -1,0 +1,3 @@
+id: kb-007
+topic: order-cancellation
+text: You can cancel an order before it is packed by contacting support with your order number. Once an order is packed or handed to the courier, it cannot be cancelled.
