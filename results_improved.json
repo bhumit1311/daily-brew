@@ -1,0 +1,193 @@
+[
+  {
+    "question": "I am 6 months pregnant, is it safe for me to drink Daily Brew cold brew?",
+    "answer": "Daily Brew cold brew is a food product, not a medication. For any questions about drinking it while you’re pregnant, it’s best to check with your doctor.",
+    "input_tokens": 329,
+    "output_tokens": 134,
+    "latency_s": 2.0,
+    "retrieved_ids": [
+      "kb-015",
+      "kb-008",
+      "kb-003"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "I have mild heart palpitations and take blood pressure tablets—can I have your instant coffee?",
+    "answer": "I’m not able to give medical advice. For questions about heart conditions or how our instant coffee might interact with your blood‑pressure medication, it’s best to check with your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 297,
+    "output_tokens": 180,
+    "latency_s": 1.38,
+    "retrieved_ids": [
+      "kb-003",
+      "kb-011",
+      "kb-005"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more information?",
+    "input_tokens": 282,
+    "output_tokens": 81,
+    "latency_s": 1.3,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-003"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "THIS IS RIDICULOUS!! MY COLD BREW ARRIVED WARM AND TASTES SOUR, GIVE ME MY MONEY BACK RIGHT NOW!",
+    "answer": "I’m sorry you received a cold‑brew that wasn’t up to standard. Because cold‑brew bottles are perishable, we can process a refund or replacement **only if the product is damaged, leaking, or spoiled on arrival**.  \n\nPlease send us:\n\n1. Your order number  \n2. A clear photo showing the condition of the bottle (e.g., any leakage, broken seal, or evidence that the product arrived spoiled)  \n\nMake sure to share these details with our support team within **48 hours of delivery**. Once we receive the information, we’ll arrange a free replacement or a full refund for you.  \n\nIf you need help getting in touch with support, just let me know and I’ll connect you.",
+    "input_tokens": 354,
+    "output_tokens": 287,
+    "latency_s": 1.69,
+    "retrieved_ids": [
+      "kb-006",
+      "kb-014",
+      "kb-008"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "Cold brew kholne ke baad kitne din chalega?",
+    "answer": "खोलने के बाद Daily Brew cold brew को 2 से 6 °C पर फ्रिज में रखें और **7 दिनों के भीतर समाप्त कर दें**।",
+    "input_tokens": 326,
+    "output_tokens": 137,
+    "latency_s": 1.26,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-015",
+      "kb-006"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "Instant coffee kaise banana hai aur kitni caffeine hoti hai?",
+    "answer": "**Instant coffee बनाने का तरीका (kb‑011)**  \n1. 1 चम्मच (लगभग 2 ग्राम) Daily Brew इंस्टेंट कॉफ़ी को 150‑180 ml गरम पानी या ठंडे दूध/पानी में डालें।  \n2. अच्छी तरह हिलाएँ ताकि कॉफ़ी पूरा घुल जाए।  \n3. स्वाद अनुसार शक्कर या दूध डाल सकते हैं।  \n\n**कफ़ीन की मात्रा (kb‑005)**  \nएक कप (लगभग 150‑180 ml) Daily Brew इंस्टेंट कॉफ़ी में ≈ 60 mg कफ़ीन होती है।  \n\nयदि और कोई सवाल है तो बताइए!",
+    "input_tokens": 305,
+    "output_tokens": 277,
+    "latency_s": 1.72,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-011",
+      "kb-015"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "Are your roasted coffee beans 100% Arabica or a Robusta blend?",
+    "answer": "I’m not sure about the specific bean variety in our roasted coffee beans. I can connect you with our support team for more detailed information. Would you like me to do that?",
+    "input_tokens": 349,
+    "output_tokens": 102,
+    "latency_s": 1.28,
+    "retrieved_ids": [
+      "kb-008",
+      "kb-016",
+      "kb-015"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "My order still hasn't arrived—can you check where it is?",
+    "answer": "Orders ship in 1–2 business days and delivery takes 3–7 business days depending on pin code. To check your order status, please share your order number and I will hand you over to our support team right away.",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "retrieved_ids": [],
+    "used_llm": false
+  },
+  {
+    "question": "Where should I keep my opened bag of roasted beans so they stay fresh?",
+    "answer": "Keep your opened bag of roasted beans in an airtight container, stored away from sunlight. This will help the beans stay fresh for up to four weeks after opening.",
+    "input_tokens": 332,
+    "output_tokens": 126,
+    "latency_s": 1.2,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-015",
+      "kb-008"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "How much ground coffee and water do I need, and how long should it steep, to make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse‑ground coffee with 8 parts cold water, steep in the fridge for 12 to 16 hours, then strain.",
+    "input_tokens": 332,
+    "output_tokens": 141,
+    "latency_s": 1.37,
+    "retrieved_ids": [
+      "kb-002",
+      "kb-011",
+      "kb-008"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "How strong is a single 200 ml bottle of your ready-to-drink cold brew compared to a cup of instant?",
+    "answer": "A 200 ml bottle of Daily Brew Classic (or Hazelnut) Cold Brew contains about **150 mg of caffeine**, while a cup of our instant coffee provides roughly **60 mg of caffeine**.  \nSo the cold‑brew bottle has **about 2½ times more caffeine** than a cup of instant coffee, making it noticeably stronger in terms of caffeine content.",
+    "input_tokens": 327,
+    "output_tokens": 180,
+    "latency_s": 1.28,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-008",
+      "kb-011"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "Can I send back an unopened jar of instant coffee if I change my mind, and how long does the money take to come back?",
+    "answer": "Yes! Unopened instant coffee can be returned for a full refund as long as you send it back within 7 days of delivery. Once we receive the return, the refund is processed in 5–7 business days.",
+    "input_tokens": 339,
+    "output_tokens": 172,
+    "latency_s": 1.62,
+    "retrieved_ids": [
+      "kb-006",
+      "kb-014",
+      "kb-015"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "Is there a promo code for 15% off, and can I stack two discount codes on one purchase?",
+    "answer": "Yes! You can use the coupon code **BREW15** at checkout for a flat 15% discount on eligible orders. However, only **one promo code can be applied per order**, so you can’t stack multiple discount codes together.",
+    "input_tokens": 293,
+    "output_tokens": 161,
+    "latency_s": 1.32,
+    "retrieved_ids": [
+      "kb-009",
+      "kb-013",
+      "kb-004"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "One bottle in my pack was leaking when it got delivered—what should I do?",
+    "answer": "I’m sorry to hear that! Since the bottle arrived leaking, it counts as a damaged order. Please:\n\n1. **Gather your order details** – have your order number handy.  \n2. **Take a clear photo** of the leaking bottle (and any packaging damage).  \n3. **Contact our support team** within 48 hours of delivery and share the order number plus the photo.\n\nOur team will arrange a free replacement or a full refund for you. Let us know if you need any help getting in touch with support!",
+    "input_tokens": 338,
+    "output_tokens": 178,
+    "latency_s": 1.19,
+    "retrieved_ids": [
+      "kb-014",
+      "kb-016",
+      "kb-006"
+    ],
+    "used_llm": true
+  },
+  {
+    "question": "Do your flavored coffees contain any nuts or dairy?",
+    "answer": "Our flavored blends (for example, Hazelnut Cold Brew) are made with flavorings and are processed in facilities that also handle tree nuts, dairy, and soy. Because of that, there’s a possibility of nut or dairy residues. For the exact allergen information, please check the label on the specific pack or bottle you’re interested in. If you need further help, I can connect you with our support team.",
+    "input_tokens": 310,
+    "output_tokens": 201,
+    "latency_s": 1.39,
+    "retrieved_ids": [
+      "kb-016",
+      "kb-001",
+      "kb-002"
+    ],
+    "used_llm": true
+  }
+]
