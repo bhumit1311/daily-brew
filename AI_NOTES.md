@@ -19,6 +19,7 @@
 
 ## 1 decision I made against the AI
 
-- **Chose `openai/gpt-oss-120b` over the AI's suggested `llama-3.3-70b-versatile` (logged in `ai-logs/session-01.jsonl`):**
-  - After `llama-3.1-8b-instant` failed with `404 model_not_found`, the AI put `llama-3.3-70b-versatile` in `.env.example` and suggested switching `.env` to it.
-  - I rejected `llama-3.3-70b-versatile` and told the AI to use `gpt-oss-120b` (`openai/gpt-oss-120b`) instead, because `llama-3.3-70b-versatile` was not enabled on my Groq key while `openai/gpt-oss-120b` was available in Groq's `/models` list and worked end-to-end.
+- **What the AI suggested / produced:** The AI graded improved `15/15` and baseline `13/15`, counting Q2 and Q4 as `good`.
+- **What I decided:** I switched to strict grading against every requirement in `eval/expected.md`.
+- **Why:** Q2 had to say `"food, not medicine"` and Q4 had to mention `5–7 business days`, and neither version did, so marking them `good` wasn't honest.
+- **Result:** Baseline `11/15`, improved `13/15` — still no worse than baseline, with honest numbers.

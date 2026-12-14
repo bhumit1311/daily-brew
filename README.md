@@ -30,6 +30,7 @@ Two parts: **(B)** cut the token cost of the "Brew Buddy" KB chatbot vs `baselin
    python gen_orders.py
    python db.py
    python -m unittest -v tests/test_flags.py
+   python bench_100k.py   # optional: 1 lakh order benchmark in a temp DB
    python app.py
    ```
    Then open `http://127.0.0.1:5000`.
@@ -63,7 +64,7 @@ Two parts: **(B)** cut the token cost of the "Brew Buddy" KB chatbot vs `baselin
 
 ## SQLite/1 lakh orders answer
 
-Search stays fast at **1 lakh (1,00,000) orders** because `support_tool/db.py` creates B-tree indexes on `customer_phone`, `order_id`, and `awb` (`idx_orders_customer_phone`, `idx_orders_order_id`, `idx_orders_awb`), turning `search_customer_orders` into an $O(\log N)$ lookup (~17 comparisons; measured **7.35 ms** including connection open on a 100k-row test DB) instead of a linear CSV scan. However, the page-load helper `get_open_tickets_with_context` currently loads all orders into Python on every request (measured **2.1 s** at 100k rows), so moving the delayed-order and latest-order queries into SQL is the next bottleneck to fix.
+Search stays fast at **1 lakh (1,00,000) orders** because `support_tool/db.py` creates B-tree indexes on `customer_phone`, `order_id`, and `awb` (`idx_orders_customer_phone`, `idx_orders_order_id`, `idx_orders_awb`), turning `search_customer_orders` into an $O(\log N)$ lookup (~17 comparisons) instead of a linear CSV scan. Measured on my laptop with `support_tool/bench_100k.py` (100,000 orders, 60 open tickets in a temporary DB), indexed searches averaged **0.83 ms** by phone, **0.64 ms** by order ID, and **0.77 ms** by AWB. However, the page-load helper `get_open_tickets_with_context` is the bottleneck: it loads all orders into Python on every request and averaged **793.3 ms** at 100k rows, so moving the delayed-order and latest-order queries into SQL is the next fix.
 
 ## Dubai support
 

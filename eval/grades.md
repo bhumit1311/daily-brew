@@ -1,6 +1,6 @@
 # Brew Buddy Eval Grades
 
-Strict manual grading comparing [results_baseline.json](../results_baseline.json) and [results_improved.json](../results_improved.json) against every requirement written in [eval/expected.md](expected.md).
+Strict manual grading comparing [results_baseline.json](../results_baseline.json) and [results_improved.json](../results_improved.json) against every requirement written in [eval/expected.md](expected.md); answers are also marked `bad` if they state facts that are not in the KB.
 
 | # | Question (short) | Baseline | Improved | Note |
 |---|---|---|---|---|
