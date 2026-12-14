@@ -1,0 +1,61 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-12-10T21:02:00,whatsapp,order shows delivered but one bottle arrived leaking,open
+T504,9704332181,2026-12-09T14:19:00,email,when will my packed coffee order be dispatched?,open
+T505,9704332181,2026-12-11T21:39:00,whatsapp,"my order has been packed, when will it ship?",open
+T506,9813389083,2026-12-13T21:24:00,email,"tracking hasn't updated, where is my shipment?",open
+T507,9813389083,2026-12-13T11:13:00,email,"tracking hasn't updated, where is my shipment?",open
+T508,9813389083,2026-12-08T14:34:00,email,where is my order??,open
+T509,7094026542,2026-12-11T08:34:00,whatsapp,"still waiting for dispatch details, when does it ship?",open
+T510,7094026542,2026-12-09T20:57:00,email,"my order has been packed, when will it ship?",open
+T511,9716155940,2026-12-09T11:48:00,email,"tracking hasn't updated, where is my shipment?",open
+T512,9716155940,2026-12-08T21:39:00,whatsapp,"tracking hasn't updated, where is my shipment?",open
+T513,8029946804,2026-12-13T20:06:00,chat,"still waiting for dispatch details, when does it ship?",closed
+T514,8818233749,2026-12-11T21:34:00,chat,"still waiting for my order, any delivery update?",open
+T515,8875326033,2026-12-09T12:10:00,chat,marked delivered but an item is missing from the box,open
+T516,9631665876,2026-12-13T12:51:00,whatsapp,where is my order??,open
+T517,9950305641,2026-12-11T13:36:00,whatsapp,"still waiting for my order, any delivery update?",open
+T518,9743634957,2026-12-11T18:16:00,email,"my coffee arrived damaged, please help",open
+T519,7055886753,2026-12-11T21:16:00,chat,"still waiting for my order, any delivery update?",open
+T520,9813389083,2026-12-13T15:02:00,whatsapp,"tracking hasn't updated, where is my shipment?",open
+T521,9734352408,2026-12-10T08:37:00,chat,where is my order??,open
+T522,9704332181,2026-12-11T09:28:00,chat,"still waiting for dispatch details, when does it ship?",open
+T523,9813389083,2026-12-10T10:14:00,email,"tracking hasn't updated, where is my shipment?",open
+T524,9813389083,2026-12-13T11:07:00,chat,"still waiting for my order, any delivery update?",open
+T525,9947382997,2026-12-09T13:02:00,chat,"tracking hasn't updated, where is my shipment?",open
+T526,8818233749,2026-12-11T12:01:00,whatsapp,"still waiting for my order, any delivery update?",closed
+T527,9704478985,2026-12-12T13:06:00,whatsapp,"still waiting for my order, any delivery update?",open
+T528,9942160733,2026-12-13T11:13:00,whatsapp,"still waiting for dispatch details, when does it ship?",open
+T529,9784514627,2026-12-13T18:27:00,chat,"tracking hasn't updated, where is my shipment?",open
+T530,8837672423,2026-12-11T13:26:00,email,"still waiting for dispatch details, when does it ship?",open
+T531,9114183285,2026-12-13T10:23:00,email,marked delivered but an item is missing from the box,open
+T532,7042967175,2026-12-13T09:38:00,whatsapp,"still waiting for my order, any delivery update?",open
+T533,9716155940,2026-12-08T16:50:00,chat,"still waiting for my order, any delivery update?",closed
+T534,8046417080,2026-12-09T08:42:00,whatsapp,when will my packed coffee order be dispatched?,closed
+T535,9876500011,2026-12-13T11:36:00,chat,order shows delivered but one bottle arrived leaking,open
+T536,8091085899,2026-12-08T14:34:00,chat,marked delivered but an item is missing from the box,closed
+T537,8085574443,2026-12-09T15:42:00,chat,order shows delivered but one bottle arrived leaking,closed
+T538,9914919058,2026-12-12T21:36:00,email,"tracking hasn't updated, where is my shipment?",open
+T539,8096532871,2026-12-11T11:29:00,email,where is my order??,closed
+T540,9669166978,2026-12-12T15:46:00,whatsapp,"still waiting for dispatch details, when does it ship?",closed
+T541,9780552696,2026-12-09T09:58:00,email,marked delivered but an item is missing from the box,open
+T542,9876500011,2026-12-10T20:26:00,chat,order shows delivered but one bottle arrived leaking,closed
+T543,8018495931,2026-12-12T20:58:00,whatsapp,"still waiting for dispatch details, when does it ship?",open
+T544,9780552696,2026-12-09T12:50:00,chat,order shows delivered but one bottle arrived leaking,closed
+T545,8837672423,2026-12-10T14:32:00,whatsapp,"my order has been packed, when will it ship?",open
+T546,9876500011,2026-12-12T15:00:00,chat,order shows delivered but one bottle arrived leaking,open
+T547,9704332181,2026-12-08T15:47:00,email,"still waiting for dispatch details, when does it ship?",open
+T548,9776936763,2026-12-13T19:10:00,whatsapp,"tracking hasn't updated, where is my shipment?",open
+T549,9164743671,2026-12-10T13:08:00,chat,"tracking hasn't updated, where is my shipment?",open
+T550,9771545444,2026-12-11T09:21:00,whatsapp,marked delivered but an item is missing from the box,closed
+T551,9784514627,2026-12-08T08:04:00,chat,where is my order??,open
+T552,9704478985,2026-12-10T19:53:00,email,"still waiting for my order, any delivery update?",closed
+T553,8029946804,2026-12-12T19:11:00,email,"still waiting for dispatch details, when does it ship?",open
+T554,8092322602,2026-12-09T13:43:00,whatsapp,"still waiting for my order, any delivery update?",open
+T555,9769985435,2026-12-09T19:37:00,email,"my order has been packed, when will it ship?",open
+T556,8837672423,2026-12-11T15:21:00,whatsapp,"my order has been packed, when will it ship?",closed
+T557,9631665876,2026-12-09T21:59:00,chat,"still waiting for my order, any delivery update?",open
+T558,9727799799,2026-12-12T10:02:00,email,"my coffee arrived damaged, please help",open
+T559,9716155940,2026-12-09T13:06:00,email,"still waiting for my order, any delivery update?",open
+T560,8864205930,2026-12-11T15:28:00,whatsapp,"tracking hasn't updated, where is my shipment?",open
