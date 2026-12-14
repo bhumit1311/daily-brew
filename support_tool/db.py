@@ -87,8 +87,10 @@ def init_db(
             """
         )
 
-        # Indexes requested on customer_phone, order_id, and awb.
+        # Indexes requested on customer_phone, order_id, awb, plus composite lookup indexes.
         cur.execute("CREATE INDEX idx_orders_customer_phone ON orders (customer_phone)")
+        cur.execute("CREATE INDEX idx_orders_phone_created ON orders (customer_phone, created_at)")
+        cur.execute("CREATE INDEX idx_orders_status_created ON orders (status, created_at)")
         cur.execute("CREATE INDEX idx_orders_order_id ON orders (order_id)")
         cur.execute("CREATE INDEX idx_orders_awb ON orders (awb)")
         cur.execute("CREATE INDEX idx_tickets_customer_phone ON tickets (customer_phone)")
@@ -180,11 +182,18 @@ def get_open_tickets_with_context(
     db_path: Path = DEFAULT_DB_PATH,
     today: date | None = None,
 ) -> dict:
-    """Load open tickets, each customer's latest order, and all flag summaries."""
+    """Load open tickets, each customer's latest order, and flag summaries using SQL."""
+    ref_day = today if today is not None else date.today()
+    today_str = ref_day.isoformat()
     conn = _get_conn(db_path)
     try:
-        all_tickets = [dict(r) for r in conn.execute("SELECT * FROM tickets").fetchall()]
-        multi_open_phones = get_multi_open_ticket_phones(all_tickets)
+        multi_open_phones = {
+            r["customer_phone"]
+            for r in conn.execute(
+                "SELECT customer_phone FROM tickets WHERE status = 'open' "
+                "GROUP BY customer_phone HAVING COUNT(*) > 1"
+            ).fetchall()
+        }
 
         open_tickets = [
             dict(r)
@@ -193,20 +202,36 @@ def get_open_tickets_with_context(
             ).fetchall()
         ]
 
-        # Fetch all orders once to flag delayed shipments and map latest order per customer.
-        all_orders = [
-            dict(r)
-            for r in conn.execute("SELECT * FROM orders ORDER BY created_at DESC").fetchall()
-        ]
+        # Flag orders shipped strictly more than 7 days before `today`.
+        delayed_orders = []
+        for r in conn.execute(
+            "SELECT * FROM orders WHERE status = 'shipped' AND date(created_at) < date(?, '-7 days') "
+            "ORDER BY created_at DESC",
+            (today_str,),
+        ).fetchall():
+            order = dict(r)
+            order["is_delayed"] = True
+            delayed_orders.append(order)
+
+        # Fetch only the newest order for each phone that has an open ticket.
         latest_by_phone: dict[str, dict] = {}
-        delayed_orders: list[dict] = []
-        for order in all_orders:
-            order["is_delayed"] = is_order_delayed(order, today=today)
-            if order["is_delayed"]:
-                delayed_orders.append(order)
-            phone = order["customer_phone"]
-            if phone not in latest_by_phone:
-                latest_by_phone[phone] = order
+        open_phones = sorted({t["customer_phone"] for t in open_tickets})
+        if open_phones:
+            placeholders = ",".join("?" for _ in open_phones)
+            sql = (
+                "SELECT order_id, customer_phone, customer_name, created_at, status, "
+                "courier, awb, pincode, items, total "
+                "FROM ("
+                "  SELECT *, ROW_NUMBER() OVER ("
+                "    PARTITION BY customer_phone ORDER BY created_at DESC"
+                "  ) AS rn "
+                f"  FROM orders WHERE customer_phone IN ({placeholders})"
+                ") WHERE rn = 1"
+            )
+            for r in conn.execute(sql, open_phones).fetchall():
+                order = dict(r)
+                order["is_delayed"] = is_order_delayed(order, today=ref_day)
+                latest_by_phone[order["customer_phone"]] = order
 
         for ticket in open_tickets:
             phone = ticket["customer_phone"]

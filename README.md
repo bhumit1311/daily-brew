@@ -64,7 +64,7 @@ Two parts: **(B)** cut the token cost of the "Brew Buddy" KB chatbot vs `baselin
 
 ## SQLite/1 lakh orders answer
 
-Search stays fast at **1 lakh (1,00,000) orders** because `support_tool/db.py` creates B-tree indexes on `customer_phone`, `order_id`, and `awb` (`idx_orders_customer_phone`, `idx_orders_order_id`, `idx_orders_awb`), turning `search_customer_orders` into an $O(\log N)$ lookup (~17 comparisons) instead of a linear CSV scan. Measured on my laptop with `support_tool/bench_100k.py` (100,000 orders, 60 open tickets in a temporary DB), indexed searches averaged **0.83 ms** by phone, **0.64 ms** by order ID, and **0.77 ms** by AWB. However, the page-load helper `get_open_tickets_with_context` is the bottleneck: it loads all orders into Python on every request and averaged **793.3 ms** at 100k rows, so moving the delayed-order and latest-order queries into SQL is the next fix.
+Search stays fast at **1 lakh (1,00,000) orders** because `support_tool/db.py` creates B-tree indexes on `customer_phone`, `order_id`, and `awb` (`idx_orders_customer_phone`, `idx_orders_order_id`, `idx_orders_awb`), turning `search_customer_orders` into an $O(\log N)$ lookup (~17 comparisons) instead of a linear CSV scan. Search by phone, order ID, and AWB was unchanged, already used those indexes, and stays **sub-5 ms**. For `get_open_tickets_with_context`: about **786–853 ms** before (all orders loaded into Python) and about **95–116 ms** after (SQL queries) at 100k orders (3 runs each back-to-back, my laptop, synthetic data with about 10% delayed orders). Run-to-run variation on my laptop was large (earlier loaded runs reached ~2.2 s before), so treat the ~7–8× speedup ratio as indicative.
 
 ## Dubai support
 
@@ -72,7 +72,7 @@ To support Dubai (AED prices, different delivery times, and English/Arabic custo
 
 ## What I'd do with another week
 
-- Move the delayed-order and latest-order flag logic in `support_tool/db.py` into SQL queries instead of loading all orders into Python on every page load.
+- Limit the flagged-orders table to the first 50 rows with a total count.
 - Always include `kb-003` (`health-safety`) whenever medical/health words appear (`kb-003` ranked only 3rd on the pregnancy question Q1, so a slightly different phrasing could drop it out of top 3).
 - Benchmark lightweight embeddings vs. tuned BM25 on a blind 50–100 question eval set, add an LLM-as-a-judge pass, and test a script-matching prompt rule for Roman Hinglish in a new version.
 - Add a `"packed too long"` flag (e.g., `packed` for > 2 business days) and wire the ticket reply `<textarea>` to a real `POST` endpoint that saves replies and updates ticket status in SQLite.
