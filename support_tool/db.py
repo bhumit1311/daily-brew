@@ -1,13 +1,20 @@
 """SQLite storage, phone normalization, search queries, and flag logic."""
 
 import csv
+import os
 import re
 import sqlite3
+import tempfile
 from datetime import date, datetime
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_DB_PATH = BASE_DIR / "orders.db"
+# Vercel serverless functions are read-only outside temp storage (/tmp).
+DEFAULT_DB_PATH = (
+    Path(tempfile.gettempdir()) / "orders.db"
+    if os.getenv("VERCEL")
+    else BASE_DIR / "orders.db"
+)
 DEFAULT_ORDERS_CSV = BASE_DIR / "orders.csv"
 DEFAULT_TICKETS_CSV = BASE_DIR / "tickets.csv"
 
