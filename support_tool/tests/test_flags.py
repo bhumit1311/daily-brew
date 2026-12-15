@@ -2,7 +2,6 @@
 
 from datetime import date
 import csv
-import json
 import sys
 import tempfile
 import unittest
@@ -22,10 +21,6 @@ from db import (
     search_customer_orders,
 )
 import app as flask_app
-
-STEP1_BASELINE_JSON = Path(
-    r"C:\Users\HP\.gemini\antigravity\brain\1d8f7218-d0ac-4a83-8ce0-6b2089225f3f\scratch\step1_baseline_context.json"
-)
 
 FIXED_TODAY = date(2026, 12, 14)
 
@@ -111,7 +106,7 @@ class FlagLogicTests(unittest.TestCase):
         self.assertIn('id="reply-T502">Hi Meera S, your order DB10234', html)
         self.assertIn("returned to us. Would you like us to arrange a free reshipment or process a full refund?</textarea>", html)
 
-    def test_sql_context_matches_step1_baseline_and_csv_reference(self):
+    def test_sql_context_matches_csv_reference(self):
         with tempfile.TemporaryDirectory() as td:
             temp_db = Path(td) / "test_orders.db"
             init_db(db_path=temp_db, orders_csv=DEFAULT_ORDERS_CSV, tickets_csv=DEFAULT_TICKETS_CSV)
@@ -123,12 +118,7 @@ class FlagLogicTests(unittest.TestCase):
             "multi_open_phones": sorted(ctx["multi_open_phones"]),
         }
 
-        # Compare against the saved Step 1 baseline JSON dump when present.
-        if STEP1_BASELINE_JSON.exists():
-            saved = json.loads(STEP1_BASELINE_JSON.read_text(encoding="utf-8"))
-            self.assertEqual(current, saved)
-
-        # Also verify against a direct Python reference over the real CSVs (portable).
+        # Verify against a direct Python reference over the real CSVs (portable).
         with open(DEFAULT_ORDERS_CSV, newline="", encoding="utf-8") as f:
             orders = [
                 {

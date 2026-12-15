@@ -95,13 +95,17 @@ def build_temp_db(db_path: Path, n_orders: int = 100_000, n_tickets: int = 60) -
     return sample_phones[:20], sample_ids[:20], sample_awbs[:20]
 
 
-def time_calls(fn, args_list) -> float:
-    """Return average milliseconds per call across args_list."""
-    start = time.perf_counter()
+def time_calls(fn, args_list, warmup: int = 3) -> tuple[float, float, float]:
+    """Run untimed warm-up calls, then return (avg, min, max) ms per call."""
+    for i in range(warmup):
+        fn(args_list[i % len(args_list)])
+
+    timings_ms = []
     for arg in args_list:
+        start = time.perf_counter()
         fn(arg)
-    elapsed_ms = (time.perf_counter() - start) * 1000
-    return elapsed_ms / len(args_list)
+        timings_ms.append((time.perf_counter() - start) * 1000)
+    return sum(timings_ms) / len(timings_ms), min(timings_ms), max(timings_ms)
 
 
 def main() -> None:
@@ -109,21 +113,21 @@ def main() -> None:
         db_path = Path(tmp_dir) / "bench_100k.db"
         phones, oids, awbs = build_temp_db(db_path)
 
-        avg_phone_ms = time_calls(lambda q: search_customer_orders(q, db_path=db_path), phones)
-        avg_oid_ms = time_calls(lambda q: search_customer_orders(q, db_path=db_path), oids)
-        avg_awb_ms = time_calls(lambda q: search_customer_orders(q, db_path=db_path), awbs)
+        avg_p, min_p, max_p = time_calls(lambda q: search_customer_orders(q, db_path=db_path), phones)
+        avg_o, min_o, max_o = time_calls(lambda q: search_customer_orders(q, db_path=db_path), oids)
+        avg_a, min_a, max_a = time_calls(lambda q: search_customer_orders(q, db_path=db_path), awbs)
 
-        t0 = time.perf_counter()
         runs = 5
-        for _ in range(runs):
-            get_open_tickets_with_context(db_path=db_path, today=TODAY)
-        avg_page_ms = ((time.perf_counter() - t0) * 1000) / runs
+        avg_pg, min_pg, max_pg = time_calls(
+            lambda _: get_open_tickets_with_context(db_path=db_path, today=TODAY),
+            list(range(runs)),
+        )
 
-        print(f"Benchmark DB: 100,000 orders, 60 open tickets (temp dir, seed={SEED})")
-        print(f"search_customer_orders by phone ({len(phones)} calls):    {avg_phone_ms:.2f} ms avg")
-        print(f"search_customer_orders by order_id ({len(oids)} calls): {avg_oid_ms:.2f} ms avg")
-        print(f"search_customer_orders by AWB ({len(awbs)} calls):      {avg_awb_ms:.2f} ms avg")
-        print(f"get_open_tickets_with_context ({runs} calls):      {avg_page_ms:.1f} ms avg")
+        print(f"Benchmark DB: 100,000 orders, 60 open tickets (temp dir, seed={SEED}, 3 warm-up calls each)")
+        print(f"search_customer_orders by phone ({len(phones)} calls):    avg={avg_p:.2f} ms  min={min_p:.2f} ms  max={max_p:.2f} ms")
+        print(f"search_customer_orders by order_id ({len(oids)} calls): avg={avg_o:.2f} ms  min={min_o:.2f} ms  max={max_o:.2f} ms")
+        print(f"search_customer_orders by AWB ({len(awbs)} calls):      avg={avg_a:.2f} ms  min={min_a:.2f} ms  max={max_a:.2f} ms")
+        print(f"get_open_tickets_with_context ({runs} calls):      avg={avg_pg:.1f} ms  min={min_pg:.1f} ms  max={max_pg:.1f} ms")
 
 
 if __name__ == "__main__":
